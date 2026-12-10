@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://bm2q4b1acwtuf"]
+
+[ext_resource type="Script" uid="uid://bfevhef01gt64" path="res://scripts/gameover.gd" id="1_dy3ie"]
+[ext_resource type="FontFile" uid="uid://boerdykfdcsux" path="res://others/Retro Gaming.ttf" id="1_ncp31"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ncp31"]
+
+[node name="gameover" type="Node2D" unique_id=611574907]
+script = ExtResource("1_dy3ie")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1215212335]
+
+[node name="ColorRect" type="ColorRect" parent="UI" unique_id=864120768]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Label" type="Label" parent="UI" unique_id=132089568]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -163.99997
+offset_top = -120.0
+offset_right = 164.0
+offset_bottom = -40.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_ncp31")
+theme_override_font_sizes/font_size = 50
+text = "GAME OVER"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="btn_retry" type="Button" parent="UI" unique_id=441737584]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -188.0
+offset_top = 136.0
+offset_right = 188.0
+offset_bottom = 193.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_ncp31")
+theme_override_font_sizes/font_size = 38
+theme_override_styles/focus = SubResource("StyleBoxEmpty_ncp31")
+text = "RETRY"
+
+[node name="btn_tomenu" type="Button" parent="UI" unique_id=1304905261]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -188.0
+offset_top = 216.0
+offset_right = 188.0
+offset_bottom = 273.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_ncp31")
+theme_override_font_sizes/font_size = 38
+theme_override_styles/focus = SubResource("StyleBoxEmpty_ncp31")
+text = "GO TO MENU"

@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://rv0edcqwrnux"]
+
+[ext_resource type="Script" uid="uid://dfswku88xvkws" path="res://scripts/victory.gd" id="1_faxov"]
+[ext_resource type="FontFile" uid="uid://boerdykfdcsux" path="res://others/Retro Gaming.ttf" id="1_le47n"]
+[ext_resource type="AudioStream" uid="uid://blkrbumlcweqf" path="res://sfx/Children Cheer.wav" id="3_hl81x"]
+
+[node name="victory" type="Node2D" unique_id=1547077384]
+script = ExtResource("1_faxov")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1340491252]
+
+[node name="ColorRect" type="ColorRect" parent="UI" unique_id=975268108]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Label" type="Label" parent="UI" unique_id=1940787730]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -95.99994
+offset_top = -40.0
+offset_right = 96.0
+offset_bottom = 40.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_le47n")
+theme_override_font_sizes/font_size = 50
+text = "6:00 AM"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="UI" unique_id=1163658366]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -113.5
+offset_top = 48.0
+offset_right = 113.5
+offset_bottom = 128.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_le47n")
+theme_override_font_sizes/font_size = 31
+text = "END OF FNAF FANGAME TUTORIAL! :)"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="win" type="AudioStreamPlayer" parent="." unique_id=1412374881]
+stream = ExtResource("3_hl81x")
+autoplay = true

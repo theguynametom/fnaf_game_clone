@@ -1,0 +1,123 @@
+extends Node2D
+
+@onready var camera_2d: Camera2D = $Camera2D
+@onready var left_mouse: Area2D = $UI/left_mouse
+@onready var right_mouse: Area2D = $UI/right_mouse
+@onready var button_r: Area2D = $button_R
+@onready var button_l: Area2D = $button_L
+@onready var door_button_l: Area2D = $Door_button_L
+@onready var door_button_r: Area2D = $Door_button_R
+@onready var office: AnimatedSprite2D = $office
+@onready var door_l: Sprite2D = $SdoorL
+@onready var door_r: Sprite2D = $SdoorR
+@onready var doorsound: AudioStreamPlayer = $sfx/doorsound
+@onready var light: AudioStreamPlayer = $sfx/Light
+@onready var cam_system: Node = $cam_system
+
+
+var Scroll_direction: int
+var right= 1
+var left=-1
+var hover_Lbutton: bool
+var hover_Rbutton: bool
+var doorR: bool
+var doorL: bool
+var Rhover_door_button: bool
+var Lhover_door_button: bool
+var office_state: String = ""
+
+func _ready() -> void:
+	right_mouse.mouse_entered.connect(go_right)
+	left_mouse.mouse_entered.connect(go_left)
+	button_r.mouse_entered.connect(hover_light)
+	button_l.mouse_entered.connect(hover_light_left)
+	door_button_l.mouse_entered.connect(Lhover_door)
+	door_button_r.mouse_entered.connect(Rhover_door)
+	
+	right_mouse.mouse_exited.connect(exit_mouse)
+	left_mouse.mouse_exited.connect(exit_mouse)
+	button_r.mouse_exited.connect(exit_RBhover)
+	button_l.mouse_exited.connect(exit_LBhover)
+	door_button_l.mouse_exited.connect(exit_LDhover)
+	door_button_r.mouse_exited.connect(exit_RDhover)
+	
+#xac nhan nut
+func _input(event: InputEvent) -> void:
+	if cam_no_button():
+		return
+	if event is InputEventMouseButton and event.pressed and event.button_index==MOUSE_BUTTON_LEFT:
+		if Rhover_door_button==true:
+			toggle_doorR()
+		if Lhover_door_button==true:
+			toggle_doorL()
+
+
+func _process(delta:float) -> void:
+#camera2D
+	if cam_no_button():
+		return
+	if Scroll_direction == right:
+		if camera_2d.position.x<1440.0:
+			camera_2d.position.x += delta*1500
+		else:
+			camera_2d.position.x=1440
+	elif Scroll_direction==left:
+		if camera_2d.position.x>960.0:
+			camera_2d.position.x -=delta*1500
+		else:
+			camera_2d.position.x=960
+#door va light
+	var pressed := Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)
+	door_l.visible=doorL
+	door_r.visible=doorR
+	if pressed and hover_Lbutton:
+		office_state = "lightR"
+		light.play()
+	elif pressed and hover_Rbutton:
+		office_state = "lightL"
+		light.play()
+	else:
+		office_state = "default"
+		light.stop()
+	office.play(office_state)
+	
+
+
+#camera2D
+func go_right()->void:
+	Scroll_direction =right
+func go_left()->void:
+	Scroll_direction =left
+func exit_mouse()->void:
+	Scroll_direction =0
+#light R
+func exit_RBhover() -> void:
+	hover_Lbutton = false
+func hover_light() -> void:
+	hover_Lbutton = true
+#door R
+func exit_RDhover()->void:
+	Rhover_door_button=false
+func Rhover_door()->void:
+	Rhover_door_button=true
+#light L
+func exit_LBhover() -> void:
+	hover_Rbutton = false
+func hover_light_left() -> void:
+	hover_Rbutton = true
+#door L
+func exit_LDhover() ->void:
+	Lhover_door_button=false
+func Lhover_door()->void:
+	Lhover_door_button=true
+#on-off door
+func toggle_doorR() -> void:
+	doorR= !doorR
+	doorsound.play()
+func toggle_doorL() -> void:
+	doorL= !doorL
+	doorsound.play()
+
+#ngan viet bat cam dung cua
+func cam_no_button()->bool:
+	return cam_system.on_cam or cam_system.busy

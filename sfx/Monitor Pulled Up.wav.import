@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dpfqijj2uon4e"
+path="res://.godot/imported/Monitor Pulled Up.wav-c6e659a243ba1198c9d359681b3b0a2c.sample"
+
+[deps]
+
+source_file="res://sfx/Monitor Pulled Up.wav"
+dest_files=["res://.godot/imported/Monitor Pulled Up.wav-c6e659a243ba1198c9d359681b3b0a2c.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

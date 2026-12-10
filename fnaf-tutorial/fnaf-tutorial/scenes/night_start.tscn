@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://ba7w73ieqeli8"]
+
+[ext_resource type="FontFile" uid="uid://boerdykfdcsux" path="res://others/Retro Gaming.ttf" id="1_41oge"]
+[ext_resource type="Script" uid="uid://qjv8ksmvy7wf" path="res://scripts/night_start.gd" id="1_nkigr"]
+[ext_resource type="AudioStream" uid="uid://c6mcn0xeodtlu" path="res://sfx/Camera Change.wav" id="3_i6rvp"]
+
+[node name="night start" type="Node2D" unique_id=1813336983]
+script = ExtResource("1_nkigr")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1333917678]
+
+[node name="ColorRect" type="ColorRect" parent="UI" unique_id=1476389737]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Label" type="Label" parent="UI" unique_id=240470698]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -95.99994
+offset_top = -40.0
+offset_right = 96.0
+offset_bottom = 40.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_41oge")
+theme_override_font_sizes/font_size = 50
+text = "NIGHT 1
+12 AM"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="blip" type="AudioStreamPlayer" parent="." unique_id=301283074]
+stream = ExtResource("3_i6rvp")
+autoplay = true
