@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://bk23nqiorthgv"]
+
+[ext_resource type="Script" uid="uid://30l88sqjn3eo" path="res://scripts/cam_button.gd" id="1_spx0e"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ql73s"]
+bg_color = Color(0.08, 0.08, 0.08, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g0hwt"]
+bg_color = Color(0.37800002, 0.63, 0, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_spx0e"]
+bg_color = Color(0.08, 0.08, 0.08, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_v0s4m"]
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_a0b3c"]
+resource_local_to_scene = false
+
+[node name="camButton" type="Button" unique_id=1001676757 node_paths=PackedStringArray("number_laber")]
+offset_right = 92.0
+offset_bottom = 59.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_ql73s")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_g0hwt")
+theme_override_styles/hover = SubResource("StyleBoxFlat_spx0e")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_v0s4m")
+toggle_mode = true
+action_mode = 0
+button_group = SubResource("ButtonGroup_a0b3c")
+script = ExtResource("1_spx0e")
+number_laber = NodePath("MarginContainer/Label")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1659173966]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 26
+metadata/_edit_lock_ = true
+
+[node name="Label" type="Label" parent="MarginContainer" unique_id=351971388]
+layout_mode = 2
+theme_override_font_sizes/font_size = 35
+metadata/_edit_lock_ = true

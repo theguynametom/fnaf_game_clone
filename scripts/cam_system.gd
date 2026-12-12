@@ -4,12 +4,17 @@ extends Node
 @onready var camera_ui: Control = $"../UI/camera_UI"
 @onready var camera_hover: Area2D = $"../UI/cameraHover"
 @onready var cam_bar: Label = $"../UI/cam_bar"
+@onready var room: Node2D = $"../UI/camera_UI/room"
+@onready var red_dot: AnimatedSprite2D = $"../UI/camera_UI/redDot"
+@export var noicy_animated: AnimationPlayer
+@onready var open_monitor: AudioStreamPlayer = $"../sfx/FlashCameraForHooddtrap"
 
 var on_cam:bool
 var busy: bool=false
 
 func _ready() -> void:
 	camera_ui.hide()
+	room.hide()
 	cam_animated.stop()
 	cam_animated.hide()
 	camera_hover.mouse_entered.connect(toggle_monitor)
@@ -26,12 +31,26 @@ func toggle_monitor()->void:
 		cam_animated.play()
 		cam_animated.show()
 		await cam_animated.animation_finished
+		open_monitor.pitch_scale=1.05
+		open_monitor.play()
 		camera_ui.show()
+		#redDot
+		red_dot.play()
+		red_dot.show()
+		#noicy_cam
+		noicy_animated.speed_scale = 1.25
+		noicy_animated.stop()
+		noicy_animated.play(&"switch")
+		room.show()
 		cam_animated.hide()
 	else:
 		cam_animated.show()
 		cam_animated.play_backwards()
 		camera_ui.hide()
+		#redDot
+		red_dot.stop()
+		red_dot.hide()
+		room.hide()
 		await cam_animated.animation_finished
 		cam_animated.hide()
 	busy=false

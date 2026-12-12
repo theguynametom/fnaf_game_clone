@@ -1,0 +1,455 @@
+[gd_scene format=3 uid="uid://ddr66dch5j5me"]
+
+[ext_resource type="Script" uid="uid://hdgqfh5qxjjw" path="res://scripts/main_game.gd" id="1_d4u2a"]
+[ext_resource type="Shader" uid="uid://dlrycxk1kldg6" path="res://perspective.gdshader" id="2_d3kc4"]
+[ext_resource type="Script" uid="uid://b20bl1kwd0ke0" path="res://scripts/cam_system.gd" id="2_q415a"]
+[ext_resource type="Texture2D" uid="uid://ckueb8v0sojdp" path="res://animated/0000.png" id="3_7cg5a"]
+[ext_resource type="Texture2D" uid="uid://cfn0xbswgvtoj" path="res://imag/Office_door_L.png" id="4_kit7o"]
+[ext_resource type="Texture2D" uid="uid://b3rhspim644hb" path="res://animated/0001.png" id="4_suikx"]
+[ext_resource type="AudioStream" uid="uid://dkrkov65iaism" path="res://sfx/door.wav" id="5_d3kc4"]
+[ext_resource type="Texture2D" uid="uid://hhvp1otphgrp" path="res://animated/0002.png" id="5_yhbr4"]
+[ext_resource type="Texture2D" uid="uid://c5ufglhsdfaef" path="res://animated/0003.png" id="6_3lxgh"]
+[ext_resource type="AudioStream" uid="uid://b16a2cqwf0jv6" path="res://sfx/Light.wav" id="6_5ueuv"]
+[ext_resource type="Texture2D" uid="uid://csqncrc0ak37i" path="res://animated/0004.png" id="7_q415a"]
+[ext_resource type="Texture2D" uid="uid://bv47d0w4c328n" path="res://animated/0005.png" id="8_pc4bl"]
+[ext_resource type="Texture2D" uid="uid://nc0a3p04ukne" path="res://animated/0006.png" id="9_1vcd4"]
+[ext_resource type="Texture2D" uid="uid://8lssdjnyeunf" path="res://imag/Office_door_R.png" id="9_xclaj"]
+[ext_resource type="Texture2D" uid="uid://g36hjeiimvlm" path="res://animated/0007.png" id="10_a0b3c"]
+[ext_resource type="Texture2D" uid="uid://coxqyiw4asl7r" path="res://animated/0008.png" id="11_14j53"]
+[ext_resource type="Texture2D" uid="uid://crwwf68rgelo5" path="res://animated/0009.png" id="12_hlf28"]
+[ext_resource type="Texture2D" uid="uid://cseoinlpr30fs" path="res://animated/0010.png" id="13_a78s5"]
+[ext_resource type="Texture2D" uid="uid://dngoco3n65ocn" path="res://animated/0011.png" id="14_vfxwr"]
+[ext_resource type="Texture2D" uid="uid://bmy8rnndntbdp" path="res://animated/0012.png" id="15_xwqks"]
+[ext_resource type="Texture2D" uid="uid://o8qa1lbuvlek" path="res://animated/0013.png" id="16_wdndv"]
+[ext_resource type="Texture2D" uid="uid://dkw1exnen7l5p" path="res://animated/0014.png" id="17_v6gw8"]
+[ext_resource type="Texture2D" uid="uid://d10s8wdsvgjnl" path="res://animated/0015.png" id="18_67wa2"]
+[ext_resource type="Texture2D" uid="uid://bvhuc8xpqm6sf" path="res://animated/0016.png" id="19_c3cdd"]
+[ext_resource type="Texture2D" uid="uid://tatlxd1ip6p3" path="res://animated/0017.png" id="20_x3mvh"]
+[ext_resource type="Texture2D" uid="uid://b6d0w46coa5po" path="res://animated/0018.png" id="21_7o8as"]
+[ext_resource type="Texture2D" uid="uid://cc6vtwk73yhem" path="res://animated/0019.png" id="22_lhoxg"]
+[ext_resource type="Texture2D" uid="uid://ds82ligmghkq" path="res://animated/0020.png" id="23_47q8e"]
+[ext_resource type="Texture2D" uid="uid://dgpk1gxk4c6ts" path="res://animated/0021.png" id="24_5qo3k"]
+[ext_resource type="Texture2D" uid="uid://cu1n8g2tfhy6a" path="res://animated/0022.png" id="25_qhe8i"]
+[ext_resource type="Texture2D" uid="uid://8li53odaxfis" path="res://animated/0023.png" id="26_e20pb"]
+[ext_resource type="Texture2D" uid="uid://dv5apaljqaj2c" path="res://animated/0024.png" id="27_fxmox"]
+[ext_resource type="Texture2D" uid="uid://c7popvamqj2op" path="res://animated/0025.png" id="28_dxe5n"]
+[ext_resource type="Texture2D" uid="uid://duy3dmshs7xx8" path="res://animated/0026.png" id="29_r5k8e"]
+[ext_resource type="Texture2D" uid="uid://cye03mc35w4ru" path="res://animated/0027.png" id="30_2ptc8"]
+[ext_resource type="Texture2D" uid="uid://dsjrudk550sdc" path="res://animated/0028.png" id="31_61dxk"]
+[ext_resource type="Texture2D" uid="uid://egw51f5t8ve1" path="res://animated/0029.png" id="32_aeej4"]
+[ext_resource type="Texture2D" uid="uid://ch0vktd0i3xfl" path="res://animated/0030.png" id="33_jdqr5"]
+[ext_resource type="FontFile" uid="uid://boerdykfdcsux" path="res://folder/Retro Gaming.ttf" id="34_3lxgh"]
+[ext_resource type="Texture2D" uid="uid://olqivseee2mh" path="res://imag/cam_room/kitchen.png" id="35_pc4bl"]
+[ext_resource type="Texture2D" uid="uid://c1r0kp4hx13gc" path="res://imag/camButton.png" id="35_q415a"]
+[ext_resource type="Texture2D" uid="uid://dbsf454l851qb" path="res://imag/cam_room/stage.png" id="36_1vcd4"]
+[ext_resource type="Texture2D" uid="uid://bofdi2gfw7277" path="res://imag/fnaf_interfa/fnaf map.png" id="37_1vcd4"]
+[ext_resource type="PackedScene" uid="uid://bk23nqiorthgv" path="res://instances/cam_button.tscn" id="38_a0b3c"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ql73s"]
+size = Vector2(724, 1081)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kit7o"]
+size = Vector2(610, 1082)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ql73s"]
+shader = ExtResource("2_d3kc4")
+shader_parameter/zoom = 0.02
+shader_parameter/sharpness = 2.0
+shader_parameter/direction = Vector2(1, 0)
+shader_parameter/wrapping_mode = 1
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_v0s4m"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_7cg5a")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_suikx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_yhbr4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_3lxgh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_q415a")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_pc4bl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_1vcd4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_a0b3c")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_14j53")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_hlf28")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_a78s5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_vfxwr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_xwqks")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_wdndv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_v6gw8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_67wa2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_c3cdd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_x3mvh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_7o8as")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_lhoxg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_47q8e")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_5qo3k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_qhe8i")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_e20pb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_fxmox")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_dxe5n")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_r5k8e")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_2ptc8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_61dxk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_aeej4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("33_jdqr5")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_sdhfp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("35_pc4bl")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_oeq8l"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("36_1vcd4")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v0s4m"]
+bg_color = Color(1.0004394, 1.0004394, 1.0004394, 0)
+draw_center = false
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+border_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ow8os"]
+texture = ExtResource("35_q415a")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sdhfp"]
+size = Vector2(500, 82)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_5ueuv"]
+load_path = "res://.godot/imported/Office.png-533f084b69bb504e8b25e6dbaf1c7bb1.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_kit7o"]
+load_path = "res://.godot/imported/Office_L.png-f6474150d49c5c8d5142aa3d59e1ac42.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_twv1a"]
+load_path = "res://.godot/imported/Office_R.png-88bf477f5eb91ced33b53492c896b1cd.ctex"
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ql73s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_5ueuv")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_kit7o")
+}],
+"loop": 1,
+"name": &"lightL",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_twv1a")
+}],
+"loop": 1,
+"name": &"lightR",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v0s4m"]
+size = Vector2(118, 94)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_oeq8l"]
+size = Vector2(116, 91)
+
+[node name="maingame" type="Node2D" unique_id=910732474]
+script = ExtResource("1_d4u2a")
+
+[node name="cam_system" type="Node" parent="." unique_id=1660644012]
+script = ExtResource("2_q415a")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=187892914]
+
+[node name="right_mouse" type="Area2D" parent="UI" unique_id=2038462900]
+
+[node name="box_right" type="CollisionShape2D" parent="UI/right_mouse" unique_id=1462458833]
+position = Vector2(1671, 539.5)
+shape = SubResource("RectangleShape2D_ql73s")
+debug_color = Color(2.9600412e-06, 0.6499619, 0.13420594, 0.41960785)
+
+[node name="left_mouse" type="Area2D" parent="UI" unique_id=1415729193]
+
+[node name="box_left" type="CollisionShape2D" parent="UI/left_mouse" unique_id=162563869]
+position = Vector2(285, 538)
+shape = SubResource("RectangleShape2D_kit7o")
+debug_color = Color(2.9600412e-06, 0.6499619, 0.13420594, 0.41960785)
+
+[node name="ColorRect" type="ColorRect" parent="UI" unique_id=474459121]
+material = SubResource("ShaderMaterial_ql73s")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="cam_animated" type="AnimatedSprite2D" parent="UI" unique_id=1650955343]
+visible = false
+sprite_frames = SubResource("SpriteFrames_v0s4m")
+frame_progress = 0.9702541
+speed_scale = 3.5
+centered = false
+
+[node name="camera_UI" type="Control" parent="UI" unique_id=1053752234]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="room" type="Node2D" parent="UI/camera_UI" unique_id=1381092671]
+
+[node name="kitchen_hall" type="AnimatedSprite2D" parent="UI/camera_UI/room" unique_id=32745620]
+sprite_frames = SubResource("SpriteFrames_sdhfp")
+centered = false
+
+[node name="right_hall" type="AnimatedSprite2D" parent="UI/camera_UI/room" unique_id=1167565999]
+sprite_frames = SubResource("SpriteFrames_sdhfp")
+centered = false
+
+[node name="main_hall" type="AnimatedSprite2D" parent="UI/camera_UI/room" unique_id=820748177]
+sprite_frames = SubResource("SpriteFrames_sdhfp")
+centered = false
+
+[node name="stage" type="AnimatedSprite2D" parent="UI/camera_UI/room" unique_id=1672067991]
+sprite_frames = SubResource("SpriteFrames_oeq8l")
+centered = false
+
+[node name="Panel" type="Panel" parent="UI/camera_UI" unique_id=862158625]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_v0s4m")
+
+[node name="interface" type="Sprite2D" parent="UI/camera_UI" unique_id=633790541]
+position = Vector2(1599.7501, 694.00006)
+scale = Vector2(1.6138891, 1.5541668)
+texture = ExtResource("37_1vcd4")
+
+[node name="CamGUI" type="Control" parent="UI/camera_UI" unique_id=1133266579]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="C1" parent="UI/camera_UI/CamGUI" unique_id=1001676757 node_paths=PackedStringArray("room_container", "room") instance=ExtResource("38_a0b3c")]
+layout_mode = 0
+offset_left = 1291.0
+offset_top = 431.0
+offset_right = 1383.0
+offset_bottom = 490.0
+button_pressed = true
+cam_number = 1
+room_container = NodePath("../../room")
+room = NodePath("../../room/stage")
+
+[node name="C2" parent="UI/camera_UI/CamGUI" unique_id=20785997 node_paths=PackedStringArray("room_container", "room") instance=ExtResource("38_a0b3c")]
+layout_mode = 0
+offset_left = 1564.0
+offset_top = 359.0
+offset_right = 1656.0
+offset_bottom = 418.0
+cam_number = 2
+room_container = NodePath("../../room")
+room = NodePath("../../room/main_hall")
+
+[node name="C3" parent="UI/camera_UI/CamGUI" unique_id=1735005142 node_paths=PackedStringArray("room_container", "room") instance=ExtResource("38_a0b3c")]
+layout_mode = 0
+offset_left = 1397.0
+offset_top = 638.0
+offset_right = 1489.0
+offset_bottom = 697.0
+cam_number = 3
+room_container = NodePath("../../room")
+room = NodePath("../../room/kitchen_hall")
+
+[node name="C4" parent="UI/camera_UI/CamGUI" unique_id=1675094662 node_paths=PackedStringArray("room_container", "room") instance=ExtResource("38_a0b3c")]
+layout_mode = 0
+offset_left = 1776.0
+offset_top = 731.0
+offset_right = 1868.0
+offset_bottom = 790.0
+cam_number = 4
+room_container = NodePath("../../room")
+room = NodePath("../../room/right_hall")
+
+[node name="cam_bar" type="Label" parent="UI" unique_id=311974187]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 90.0
+offset_top = -78.0
+offset_right = 586.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("34_3lxgh")
+theme_override_font_sizes/font_size = 33
+theme_override_styles/normal = SubResource("StyleBoxTexture_ow8os")
+text = "V -- CAMERA -- V"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="cameraHover" type="Area2D" parent="UI" unique_id=640839085]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="UI/cameraHover" unique_id=86285309]
+position = Vector2(1299, 1041)
+shape = SubResource("RectangleShape2D_sdhfp")
+debug_color = Color(0.77060443, 0.38726822, 1.732707e-06, 0.41960785)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1407730221]
+position = Vector2(960, 540)
+metadata/_edit_lock_ = true
+
+[node name="office" type="AnimatedSprite2D" parent="." unique_id=1590365155]
+position = Vector2(1200, 540)
+sprite_frames = SubResource("SpriteFrames_ql73s")
+metadata/_edit_lock_ = true
+
+[node name="SdoorL" type="Sprite2D" parent="." unique_id=333016890]
+visible = false
+position = Vector2(369, 540)
+texture = ExtResource("4_kit7o")
+metadata/_edit_lock_ = true
+
+[node name="SdoorR" type="Sprite2D" parent="." unique_id=1771918002]
+visible = false
+position = Vector2(2027, 540)
+texture = ExtResource("9_xclaj")
+metadata/_edit_lock_ = true
+
+[node name="button_R" type="Area2D" parent="." unique_id=551394403]
+position = Vector2(2178, 630)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="button_R" unique_id=722427694]
+position = Vector2(-4, 0)
+shape = SubResource("RectangleShape2D_v0s4m")
+debug_color = Color(0.90588236, 0, 0.15294118, 0.7372549)
+
+[node name="button_L" type="Area2D" parent="." unique_id=858366715]
+position = Vector2(201, 627)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="button_L" unique_id=2080685656]
+position = Vector2(-4, 0)
+shape = SubResource("RectangleShape2D_v0s4m")
+debug_color = Color(0.90588236, 0, 0.15294118, 0.7372549)
+
+[node name="Door_button_L" type="Area2D" parent="." unique_id=255697909]
+position = Vector2(191, 506)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Door_button_L" unique_id=1207974831]
+position = Vector2(-1, 0)
+shape = SubResource("RectangleShape2D_oeq8l")
+debug_color = Color(0.8627451, 0, 0.8666667, 0.54509807)
+
+[node name="Door_button_R" type="Area2D" parent="." unique_id=151993439]
+position = Vector2(2183, 508)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Door_button_R" unique_id=1972797189]
+position = Vector2(-1, 0)
+shape = SubResource("RectangleShape2D_oeq8l")
+debug_color = Color(0.8627451, 0, 0.8666667, 0.54509807)
+
+[node name="sfx" type="AudioStreamPlayer" parent="." unique_id=1270736309]
+
+[node name="doorsound" type="AudioStreamPlayer" parent="sfx" unique_id=1915436025]
+stream = ExtResource("5_d3kc4")
+
+[node name="Light" type="AudioStreamPlayer" parent="sfx" unique_id=2005246662]
+stream = ExtResource("6_5ueuv")
