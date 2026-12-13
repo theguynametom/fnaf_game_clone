@@ -49,9 +49,11 @@
 [ext_resource type="Texture2D" uid="uid://cpvrogimnhip" path="res://imag/noisy/f0001.png" id="39_67wa2"]
 [ext_resource type="Texture2D" uid="uid://cfk8m2xo8b4aa" path="res://imag/camRedThing.png" id="39_vfxwr"]
 [ext_resource type="Texture2D" uid="uid://bykgyp3isl2rd" path="res://imag/noisy/f0002.png" id="40_c3cdd"]
-[ext_resource type="Texture2D" path="res://imag/emty.png" id="40_xwqks"]
 [ext_resource type="Texture2D" uid="uid://tke8w8a448tf" path="res://imag/noisy/f0003.png" id="41_x3mvh"]
 [ext_resource type="Texture2D" uid="uid://cfmsxlva5lapi" path="res://imag/noisy/f0004.png" id="42_7o8as"]
+[ext_resource type="Texture2D" uid="uid://bv0u5u8kr1sb" path="res://imag/Office.png" id="48_lhoxg"]
+[ext_resource type="Texture2D" uid="uid://dp8r408mwwfrh" path="res://imag/Office_L.png" id="49_47q8e"]
+[ext_resource type="Texture2D" uid="uid://b8fmyhgqkp0b6" path="res://imag/Office_R.png" id="50_5qo3k"]
 [ext_resource type="AudioStream" uid="uid://cnee7wn5jf7rs" path="res://sfx/flash-camera-for-hooddtrap.mp3" id="51_x3mvh"]
 [ext_resource type="AudioStream" uid="uid://c6mcn0xeodtlu" path="res://sfx/Camera Change.wav" id="52_x3mvh"]
 
@@ -278,7 +280,7 @@ animations = [{
 "texture": ExtResource("39_vfxwr")
 }, {
 "duration": 1.0,
-"texture": ExtResource("40_xwqks")
+"texture": null
 }],
 "loop": 1,
 "name": &"default",
@@ -300,20 +302,11 @@ texture = ExtResource("35_q415a")
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sdhfp"]
 size = Vector2(500, 82)
 
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_5ueuv"]
-load_path = "res://.godot/imported/Office.png-533f084b69bb504e8b25e6dbaf1c7bb1.ctex"
-
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_kit7o"]
-load_path = "res://.godot/imported/Office_L.png-f6474150d49c5c8d5142aa3d59e1ac42.ctex"
-
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_twv1a"]
-load_path = "res://.godot/imported/Office_R.png-88bf477f5eb91ced33b53492c896b1cd.ctex"
-
 [sub_resource type="SpriteFrames" id="SpriteFrames_ql73s"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("CompressedTexture2D_5ueuv")
+"texture": ExtResource("48_lhoxg")
 }],
 "loop": 1,
 "name": &"default",
@@ -321,7 +314,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("CompressedTexture2D_kit7o")
+"texture": ExtResource("49_47q8e")
 }],
 "loop": 1,
 "name": &"lightL",
@@ -329,7 +322,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("CompressedTexture2D_twv1a")
+"texture": ExtResource("50_5qo3k")
 }],
 "loop": 1,
 "name": &"lightR",
