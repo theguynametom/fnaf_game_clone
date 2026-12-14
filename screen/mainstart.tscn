@@ -1,8 +1,12 @@
 [gd_scene format=3 uid="uid://c7oqanc4ydueg"]
 
 [ext_resource type="Script" uid="uid://da5b5ys7783gy" path="res://scripts/mainstart.gd" id="1_veeom"]
-
-[sub_resource type="FontVariation" id="FontVariation_oeq8l"]
+[ext_resource type="VideoStream" uid="uid://cu2rbd0cqkyau" path="res://ui_game_menu/videos/title_background.ogv" id="2_0pg5q"]
+[ext_resource type="AudioStream" uid="uid://dv56rmg0etpvg" path="res://sfx/mainMenu.wav" id="3_71a8i"]
+[ext_resource type="FontFile" uid="uid://boerdykfdcsux" path="res://folder/Retro Gaming.ttf" id="3_n6ibt"]
+[ext_resource type="Script" uid="uid://6qkeb2rtv1t1" path="res://scripts/game_menu_buttons.gd" id="3_qh1u7"]
+[ext_resource type="AudioStream" uid="uid://cvae6uuaa8q0t" path="res://ui_game_menu/audios/menu_select_hover.ogg" id="6_71a8i"]
+[ext_resource type="AudioStream" uid="uid://emyc5a4uy1gb" path="res://ui_game_menu/audios/menu_select.ogg" id="7_cwnfe"]
 
 [node name="mainstart" type="Node2D" unique_id=1863152951 node_paths=PackedStringArray("PLAY")]
 script = ExtResource("1_veeom")
@@ -11,16 +15,29 @@ PLAY = NodePath("UI/PLAY")
 [node name="Menustart" type="Sprite2D" parent="." unique_id=1878041457]
 position = Vector2(960, 540)
 
+[node name="TitleBackground" type="VideoStreamPlayer" parent="." unique_id=116111382]
+offset_right = 1924.0
+offset_bottom = 1078.0
+stream = ExtResource("2_0pg5q")
+autoplay = true
+expand = true
+loop = true
+
+[node name="MenuMusic" type="AudioStreamPlayer" parent="." unique_id=196133628]
+stream = ExtResource("3_71a8i")
+volume_db = 2.0
+autoplay = true
+
 [node name="UI" type="CanvasLayer" parent="." unique_id=124517916]
 
 [node name="Label" type="Label" parent="UI" unique_id=1252077080]
-offset_left = 94.0
-offset_top = 27.0
-offset_right = 779.0
-offset_bottom = 298.0
-theme_override_fonts/font = SubResource("FontVariation_oeq8l")
-theme_override_font_sizes/font_size = 98
-text = "FIVE NIGHT AT
+offset_left = 39.0
+offset_top = 58.0
+offset_right = 886.0
+offset_bottom = 291.0
+theme_override_fonts/font = ExtResource("3_n6ibt")
+theme_override_font_sizes/font_size = 110
+text = "FIVE NIGHT AT 
 BUNGER"
 
 [node name="PLAY" type="Button" parent="UI" unique_id=275401803]
@@ -29,12 +46,26 @@ anchor_left = 0.052
 anchor_top = 0.29900002
 anchor_right = 0.441
 anchor_bottom = 0.58400005
-offset_left = 0.15999603
-offset_top = 0.07998657
-offset_right = -0.72003174
-offset_bottom = 0.27996826
+offset_left = -47.840004
+offset_top = 76.07999
+offset_right = -48.72003
+offset_bottom = 76.27997
+theme_override_colors/font_pressed_color = Color(0.4, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(1, 0, 0, 1)
 theme_override_font_sizes/font_size = 123
 text = "START"
+flat = true
+script = ExtResource("3_qh1u7")
+glitch_strength = 6.0
+normal_text = "START"
+
+[node name="HoverSound" type="AudioStreamPlayer" parent="UI/PLAY" unique_id=1022325296]
+stream = ExtResource("6_71a8i")
+volume_db = 3.0
+
+[node name="SelectSound" type="AudioStreamPlayer" parent="UI/PLAY" unique_id=278283608]
+stream = ExtResource("7_cwnfe")
+volume_db = 24.0
 
 [node name="QUIT" type="Button" parent="UI" unique_id=625001018]
 anchors_preset = -1
@@ -42,9 +73,23 @@ anchor_left = 0.053000003
 anchor_top = 0.65400004
 anchor_right = 0.43600002
 anchor_bottom = 0.88400006
-offset_left = -0.76000977
-offset_top = -0.32006836
-offset_right = 0.87994385
-offset_bottom = 0.27990723
+offset_left = -51.76001
+offset_top = 41.67993
+offset_right = -50.120056
+offset_bottom = 42.279907
+theme_override_colors/font_pressed_color = Color(0.4, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(1, 0, 0, 1)
 theme_override_font_sizes/font_size = 121
 text = "QUIT"
+flat = true
+script = ExtResource("3_qh1u7")
+glitch_strength = 6.0
+normal_text = "QUIT"
+
+[node name="HoverSound" type="AudioStreamPlayer" parent="UI/QUIT" unique_id=1713135652]
+stream = ExtResource("6_71a8i")
+volume_db = 3.0
+
+[node name="SelectSound" type="AudioStreamPlayer" parent="UI/QUIT" unique_id=668387486]
+stream = ExtResource("7_cwnfe")
+volume_db = 3.0
