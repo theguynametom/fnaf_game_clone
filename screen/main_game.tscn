@@ -39,21 +39,31 @@
 [ext_resource type="Texture2D" uid="uid://egw51f5t8ve1" path="res://animated/0029.png" id="32_aeej4"]
 [ext_resource type="Texture2D" uid="uid://ch0vktd0i3xfl" path="res://animated/0030.png" id="33_jdqr5"]
 [ext_resource type="FontFile" uid="uid://boerdykfdcsux" path="res://folder/Retro Gaming.ttf" id="34_3lxgh"]
-[ext_resource type="Texture2D" uid="uid://cjiawtka7gggh" path="res://imag/cam_room/main_hall.png" id="35_a0b3c"]
+[ext_resource type="Texture2D" uid="uid://cjiawtka7gggh" path="res://imag/cam_room/main_hall/main_hall.png" id="35_a0b3c"]
 [ext_resource type="Texture2D" uid="uid://olqivseee2mh" path="res://imag/cam_room/kitchen.png" id="35_pc4bl"]
 [ext_resource type="Texture2D" uid="uid://c1r0kp4hx13gc" path="res://imag/camButton.png" id="35_q415a"]
-[ext_resource type="Texture2D" uid="uid://dbsf454l851qb" path="res://imag/cam_room/stage.png" id="36_1vcd4"]
-[ext_resource type="Texture2D" uid="uid://cjc84vwn8oc4l" path="res://imag/cam_room/janitor_room.png" id="36_hlf28"]
+[ext_resource type="Texture2D" uid="uid://dbsf454l851qb" path="res://imag/cam_room/stage/stage.png" id="36_1vcd4"]
+[ext_resource type="Texture2D" uid="uid://dgbfyi4caijb7" path="res://imag/cam_room/right_hall/right_hallB.png" id="36_dxe5n"]
+[ext_resource type="Texture2D" uid="uid://cjc84vwn8oc4l" path="res://imag/cam_room/right_hall/janitor_room.png" id="36_hlf28"]
 [ext_resource type="Texture2D" uid="uid://bofdi2gfw7277" path="res://imag/fnaf_interfa/fnaf map.png" id="37_1vcd4"]
+[ext_resource type="Texture2D" uid="uid://lf0jiaetonhd" path="res://imag/cam_room/main_hall/main_hall_emty.png" id="38_47q8e"]
 [ext_resource type="PackedScene" uid="uid://bk23nqiorthgv" path="res://instances/cam_button.tscn" id="38_a0b3c"]
+[ext_resource type="Texture2D" uid="uid://cew4a15row0m" path="res://imag/cam_room/main_hall/main_hallB.png" id="38_r5k8e"]
+[ext_resource type="Texture2D" uid="uid://xgeo7qawa4fc" path="res://imag/cam_room/right_room/right_door.png" id="39_7o8as"]
 [ext_resource type="Texture2D" uid="uid://cpvrogimnhip" path="res://imag/noisy/f0001.png" id="39_67wa2"]
 [ext_resource type="Texture2D" uid="uid://cfk8m2xo8b4aa" path="res://imag/camRedThing.png" id="39_vfxwr"]
+[ext_resource type="Texture2D" uid="uid://cw8mhkgitf3ck" path="res://imag/cam_room/stage/stage_full.png" id="40_5qo3k"]
 [ext_resource type="Texture2D" uid="uid://bykgyp3isl2rd" path="res://imag/noisy/f0002.png" id="40_c3cdd"]
-[ext_resource type="Texture2D" path="res://imag/emty.png" id="40_xwqks"]
+[ext_resource type="Texture2D" uid="uid://vcyrcawrke2u" path="res://imag/cam_room/left_door.png" id="40_lhoxg"]
 [ext_resource type="Texture2D" uid="uid://tke8w8a448tf" path="res://imag/noisy/f0003.png" id="41_x3mvh"]
 [ext_resource type="Texture2D" uid="uid://cfmsxlva5lapi" path="res://imag/noisy/f0004.png" id="42_7o8as"]
+[ext_resource type="Texture2D" uid="uid://j1dho4l07kxo" path="res://imag/cam_room/right_room/right_roomB.png" id="43_2ptc8"]
+[ext_resource type="Texture2D" uid="uid://cq40dptdm044" path="res://imag/cam_room/stage/stage_noB.png" id="43_r5k8e"]
 [ext_resource type="AudioStream" uid="uid://cnee7wn5jf7rs" path="res://sfx/flash-camera-for-hooddtrap.mp3" id="51_x3mvh"]
 [ext_resource type="AudioStream" uid="uid://c6mcn0xeodtlu" path="res://sfx/Camera Change.wav" id="52_x3mvh"]
+[ext_resource type="Script" uid="uid://bxhv8kjx1cyue" path="res://scripts/bonnie_ai.gd" id="58_5qo3k"]
+[ext_resource type="Script" uid="uid://bi7dexyagrmhv" path="res://scripts/global_ai.gd" id="58_qhe8i"]
+[ext_resource type="Script" uid="uid://cwa3ajej23xoa" path="res://scripts/chica_ai.gd" id="64_2ptc8"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ql73s"]
 size = Vector2(724, 1081)
@@ -184,6 +194,14 @@ animations = [{
 animations = [{
 "frames": [{
 "duration": 1.0,
+"texture": ExtResource("36_dxe5n")
+}],
+"loop": 1,
+"name": &"bonnie",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": ExtResource("36_hlf28")
 }],
 "loop": 1,
@@ -195,10 +213,26 @@ animations = [{
 animations = [{
 "frames": [{
 "duration": 1.0,
+"texture": ExtResource("38_r5k8e")
+}],
+"loop": 1,
+"name": &"bonnie",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": ExtResource("35_a0b3c")
 }],
 "loop": 1,
 "name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("38_47q8e")
+}],
+"loop": 1,
+"name": &"emty",
 "speed": 5.0
 }]
 
@@ -207,6 +241,52 @@ animations = [{
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("36_1vcd4")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("40_5qo3k")
+}],
+"loop": 1,
+"name": &"full",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("43_r5k8e")
+}],
+"loop": 1,
+"name": &"stage_noB",
+"speed": 5.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_47q8e"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("43_2ptc8")
+}],
+"loop": 1,
+"name": &"bonnie",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("39_7o8as")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_5qo3k"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("40_lhoxg")
 }],
 "loop": 1,
 "name": &"default",
@@ -278,7 +358,7 @@ animations = [{
 "texture": ExtResource("39_vfxwr")
 }, {
 "duration": 1.0,
-"texture": ExtResource("40_xwqks")
+"texture": null
 }],
 "loop": 1,
 "name": &"default",
@@ -404,14 +484,28 @@ centered = false
 
 [node name="right_hall" type="AnimatedSprite2D" parent="UI/camera_UI/room" unique_id=1167565999]
 sprite_frames = SubResource("SpriteFrames_a78s5")
+animation = &"bonnie"
+autoplay = "default"
 centered = false
 
 [node name="main_hall" type="AnimatedSprite2D" parent="UI/camera_UI/room" unique_id=820748177]
 sprite_frames = SubResource("SpriteFrames_vfxwr")
+autoplay = "default"
 centered = false
 
 [node name="stage" type="AnimatedSprite2D" parent="UI/camera_UI/room" unique_id=1672067991]
 sprite_frames = SubResource("SpriteFrames_oeq8l")
+animation = &"full"
+autoplay = "full"
+centered = false
+
+[node name="right_room" type="AnimatedSprite2D" parent="UI/camera_UI/room" unique_id=405464233]
+sprite_frames = SubResource("SpriteFrames_47q8e")
+autoplay = "default"
+centered = false
+
+[node name="left_room" type="AnimatedSprite2D" parent="UI/camera_UI/room" unique_id=1561388267]
+sprite_frames = SubResource("SpriteFrames_5qo3k")
 centered = false
 
 [node name="cam_noisy" type="AnimatedSprite2D" parent="UI/camera_UI" unique_id=650296363]
@@ -499,6 +593,28 @@ offset_bottom = 790.0
 cam_number = 4
 room_container = NodePath("../../room")
 room = NodePath("../../room/right_hall")
+noicy_animated = NodePath("../../cam_noisy/AnimationPlayer")
+
+[node name="C5" parent="UI/camera_UI/CamGUI" unique_id=253116065 node_paths=PackedStringArray("room_container", "room", "noicy_animated") instance=ExtResource("38_a0b3c")]
+layout_mode = 0
+offset_left = 1686.0
+offset_top = 918.0
+offset_right = 1760.0
+offset_bottom = 970.0
+cam_number = 5
+room_container = NodePath("../../room")
+room = NodePath("../../room/right_room")
+noicy_animated = NodePath("../../cam_noisy/AnimationPlayer")
+
+[node name="C6" parent="UI/camera_UI/CamGUI" unique_id=1956695615 node_paths=PackedStringArray("room_container", "room", "noicy_animated") instance=ExtResource("38_a0b3c")]
+layout_mode = 0
+offset_left = 1431.0
+offset_top = 928.0
+offset_right = 1507.0
+offset_bottom = 981.0
+cam_number = 6
+room_container = NodePath("../../room")
+room = NodePath("../../room/left_room")
 noicy_animated = NodePath("../../cam_noisy/AnimationPlayer")
 
 [node name="cam_bar" type="Label" parent="UI" unique_id=311974187]
@@ -595,3 +711,20 @@ stream = ExtResource("5_d3kc4")
 
 [node name="Light" type="AudioStreamPlayer" parent="sfx" unique_id=2005246662]
 stream = ExtResource("6_5ueuv")
+
+[node name="animatronic" type="Node" parent="." unique_id=1956185743]
+
+[node name="global_ai" type="Node" parent="animatronic" unique_id=1738850004]
+script = ExtResource("58_qhe8i")
+
+[node name="bonnie_ai" type="Node2D" parent="animatronic" unique_id=1228276065]
+script = ExtResource("58_5qo3k")
+
+[node name="Timer" type="Timer" parent="animatronic/bonnie_ai" unique_id=1887680647]
+wait_time = 3.0
+
+[node name="chica_ai" type="Node2D" parent="animatronic" unique_id=1986879229]
+script = ExtResource("64_2ptc8")
+
+[node name="Timer" type="Timer" parent="animatronic/chica_ai" unique_id=1416601274]
+wait_time = 3.0

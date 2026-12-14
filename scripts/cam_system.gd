@@ -8,6 +8,9 @@ extends Node
 @onready var red_dot: AnimatedSprite2D = $"../UI/camera_UI/redDot"
 @export var noicy_animated: AnimationPlayer
 @onready var open_monitor: AudioStreamPlayer = $"../sfx/FlashCameraForHooddtrap"
+@onready var bonnie_ai: Node2D = $"../animatronic/bonnie_ai"
+@onready var global_ai: Node = $"../animatronic/global_ai"
+
 
 var on_cam:bool
 var busy: bool=false
@@ -19,6 +22,8 @@ func _ready() -> void:
 	cam_animated.hide()
 	camera_hover.mouse_entered.connect(toggle_monitor)
 	camera_hover.mouse_exited.connect(exit_cam)
+func _process(delta: float) -> void:
+	update_bonnie()
 
 func toggle_monitor()->void:
 	if busy:
@@ -56,3 +61,20 @@ func toggle_monitor()->void:
 	busy=false
 func exit_cam()->void:
 	cam_bar.show()
+
+#animatronic move
+#bonnie
+func update_bonnie()->void:
+	room.get_node("stage").play("stage_noB")
+	room.get_node("main_hall").play("default")
+	room.get_node("right_hall").play("default")
+	room.get_node("right_room").play("default")
+	match global_ai.bonnie_pos:
+		"stage":
+			room.get_node("stage").play("full")
+		"main_hall":
+			room.get_node("main_hall").play("bonnie")
+		"janitor_room":
+			room.get_node("right_hall").play("bonnie")
+		"right_room":
+			room.get_node("right_room").play("bonnie")

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cjiawtka7gggh"
-path="res://.godot/imported/main_hall.png-57a990e5996fb27c3acefdc2cc053568.ctex"
+uid="uid://cq40dptdm044"
+path="res://.godot/imported/stage_noB.png-a6f2761ca869042140f1dab3b4acc58f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://imag/cam_room/main_hall.png"
-dest_files=["res://.godot/imported/main_hall.png-57a990e5996fb27c3acefdc2cc053568.ctex"]
+source_file="res://imag/cam_room/stage/stage_noB.png"
+dest_files=["res://.godot/imported/stage_noB.png-a6f2761ca869042140f1dab3b4acc58f.ctex"]
 
 [params]
 

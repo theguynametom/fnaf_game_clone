@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cjc84vwn8oc4l"
-path="res://.godot/imported/janitor_room.png-53cb5021379e32929a37704e05141e1d.ctex"
+uid="uid://vcyrcawrke2u"
+path="res://.godot/imported/left_door.png-28f07ba8eb870fdb220a29c816b9e78c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://imag/cam_room/janitor_room.png"
-dest_files=["res://.godot/imported/janitor_room.png-53cb5021379e32929a37704e05141e1d.ctex"]
+source_file="res://imag/cam_room/left_door.png"
+dest_files=["res://.godot/imported/left_door.png-28f07ba8eb870fdb220a29c816b9e78c.ctex"]
 
 [params]
 

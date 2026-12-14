@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dbsf454l851qb"
-path="res://.godot/imported/stage.png-b62399c9e32a5ef717f93ee899e0c9b7.ctex"
+uid="uid://xgeo7qawa4fc"
+path="res://.godot/imported/right_door.png-4cf031e6d45a9627f367932ab7ff51f5.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://imag/cam_room/stage.png"
-dest_files=["res://.godot/imported/stage.png-b62399c9e32a5ef717f93ee899e0c9b7.ctex"]
+source_file="res://imag/cam_room/right_room/right_door.png"
+dest_files=["res://.godot/imported/right_door.png-4cf031e6d45a9627f367932ab7ff51f5.ctex"]
 
 [params]
 
