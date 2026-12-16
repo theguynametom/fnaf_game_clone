@@ -18,6 +18,7 @@ extends Node2D
 @onready var ambient_music: AudioStreamPlayer = $sfx/InTheDepths
 @onready var jumpscared: AnimatedSprite2D = $jumpscared
 @onready var ui: CanvasLayer = $UI
+@onready var time: Label = $time
 
 
 var Scroll_direction: int
@@ -31,6 +32,8 @@ var Rhover_door_button: bool
 var Lhover_door_button: bool
 var office_state: String = ""
 var is_jumpScared: bool=false
+var gameTime: float
+var hour: int
 
 func _ready() -> void:
 	ambient_music.play()
@@ -98,7 +101,12 @@ func _process(delta:float) -> void:
 		light.stop()
 	office.play(office_state)
 	
-
+	#time
+	if gameTime<5.0:
+		gameTime+=delta
+	else:
+		change_time()
+		gameTime=0
 
 #camera2D
 func go_right()->void:
@@ -134,7 +142,14 @@ func toggle_doorR() -> void:
 func toggle_doorL() -> void:
 	doorL= !doorL
 	doorsound.play()
-
+#timeChange
+func change_time()->void:
+	hour+=1
+	time.text=str(hour)+":00AM"
+	
+	if hour==6:
+		var a: PackedScene = load("res://screen/win.tscn")
+		get_tree().change_scene_to_packed(a)
 #ngan viet bat cam dung cua
 func cam_no_button()->bool:
 	return cam_system.on_cam or cam_system.busy

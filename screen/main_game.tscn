@@ -913,3 +913,15 @@ script = ExtResource("64_2ptc8")
 
 [node name="Timer" type="Timer" parent="animatronic/chica_ai" unique_id=1416601274]
 wait_time = 3.0
+
+[node name="time" type="Label" parent="." unique_id=654316687]
+offset_left = 1122.0
+offset_top = 288.0
+offset_right = 1262.0
+offset_bottom = 327.0
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_fonts/font = ExtResource("34_3lxgh")
+theme_override_font_sizes/font_size = 30
+text = "12:00AM"
+horizontal_alignment = 1
+vertical_alignment = 1

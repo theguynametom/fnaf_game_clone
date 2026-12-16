@@ -1,11 +1,14 @@
 extends Node2D
+@onready var children: AudioStreamPlayer = $sound/children
+@onready var label: Label = $UI/Label
 
 
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+	children.play()
+	
+	var tween := create_tween().set_loops()
+	tween.tween_property(label, "modulate:a", 0.0, 0.25)
+	tween.tween_property(label, "modulate:a", 1.0, 0.25)
+	await get_tree().create_timer(3.0).timeout
+	var a: PackedScene = load("res://screen/mainstart.tscn")
+	get_tree().change_scene_to_packed(a)

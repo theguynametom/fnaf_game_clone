@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b45nljgrmali5" path="res://scripts/win.gd" id="1_4pg5m"]
 [ext_resource type="FontFile" uid="uid://boerdykfdcsux" path="res://folder/Retro Gaming.ttf" id="2_emk5a"]
+[ext_resource type="AudioStream" uid="uid://blkrbumlcweqf" path="res://sfx/Children Cheer.wav" id="3_ook6b"]
 
 [node name="win" type="Node2D" unique_id=574038661]
 script = ExtResource("1_4pg5m")
@@ -29,3 +30,8 @@ theme_override_colors/font_color = Color(0.90145403, 0, 0.15139484, 1)
 theme_override_fonts/font = ExtResource("2_emk5a")
 theme_override_font_sizes/font_size = 198
 text = "6:00"
+
+[node name="sound" type="AudioStreamPlayer" parent="." unique_id=1368475254]
+
+[node name="children" type="AudioStreamPlayer" parent="sound" unique_id=260370765]
+stream = ExtResource("3_ook6b")
