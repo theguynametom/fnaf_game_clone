@@ -62,5 +62,4 @@ func animate_text() -> void:
 		await get_tree().create_timer(0.35).timeout
 
 func _on_select() -> void:
-	print("SELECT PRE")
 	select_sound.play()

@@ -1,16 +1,17 @@
 [gd_scene format=3 uid="uid://c7oqanc4ydueg"]
 
 [ext_resource type="Script" uid="uid://da5b5ys7783gy" path="res://scripts/mainstart.gd" id="1_veeom"]
-[ext_resource type="VideoStream" uid="uid://cu2rbd0cqkyau" path="res://ui_game_menu/videos/title_background.ogv" id="2_0pg5q"]
+[ext_resource type="VideoStream" uid="uid://dq1bemmtg52p0" path="res://ui_game_menu/videos/background_title.ogv" id="2_71a8i"]
 [ext_resource type="AudioStream" uid="uid://dv56rmg0etpvg" path="res://sfx/mainMenu.wav" id="3_71a8i"]
 [ext_resource type="FontFile" uid="uid://boerdykfdcsux" path="res://folder/Retro Gaming.ttf" id="3_n6ibt"]
 [ext_resource type="Script" uid="uid://6qkeb2rtv1t1" path="res://scripts/game_menu_buttons.gd" id="3_qh1u7"]
 [ext_resource type="AudioStream" uid="uid://cvae6uuaa8q0t" path="res://ui_game_menu/audios/menu_select_hover.ogg" id="6_71a8i"]
 [ext_resource type="AudioStream" uid="uid://emyc5a4uy1gb" path="res://ui_game_menu/audios/menu_select.ogg" id="7_cwnfe"]
 
-[node name="mainstart" type="Node2D" unique_id=1863152951 node_paths=PackedStringArray("PLAY")]
+[node name="mainstart" type="Node2D" unique_id=1863152951 node_paths=PackedStringArray("PLAY", "QUIT")]
 script = ExtResource("1_veeom")
 PLAY = NodePath("UI/PLAY")
+QUIT = NodePath("UI/QUIT")
 
 [node name="Menustart" type="Sprite2D" parent="." unique_id=1878041457]
 position = Vector2(960, 540)
@@ -18,7 +19,7 @@ position = Vector2(960, 540)
 [node name="TitleBackground" type="VideoStreamPlayer" parent="." unique_id=116111382]
 offset_right = 1924.0
 offset_bottom = 1078.0
-stream = ExtResource("2_0pg5q")
+stream = ExtResource("2_71a8i")
 autoplay = true
 expand = true
 loop = true
@@ -92,4 +93,4 @@ volume_db = 3.0
 
 [node name="SelectSound" type="AudioStreamPlayer" parent="UI/QUIT" unique_id=668387486]
 stream = ExtResource("7_cwnfe")
-volume_db = 3.0
+volume_db = 24.0

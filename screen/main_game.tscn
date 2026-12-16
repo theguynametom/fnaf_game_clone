@@ -70,8 +70,11 @@
 [ext_resource type="Script" uid="uid://bxhv8kjx1cyue" path="res://scripts/bonnie_ai.gd" id="58_5qo3k"]
 [ext_resource type="Script" uid="uid://bi7dexyagrmhv" path="res://scripts/global_ai.gd" id="58_qhe8i"]
 [ext_resource type="Texture2D" uid="uid://bpfhttgj8n5y3" path="res://imag/Office_LC.png" id="62_kn3rb"]
+[ext_resource type="Texture2D" uid="uid://bv0u5u8kr1sb" path="res://imag/Office.png" id="62_nnt2r"]
 [ext_resource type="Texture2D" uid="uid://c3ufobelrd3gt" path="res://imag/Office_RB.png" id="63_qlmji"]
+[ext_resource type="Texture2D" uid="uid://dp8r408mwwfrh" path="res://imag/Office_L.png" id="63_xhvdv"]
 [ext_resource type="Script" uid="uid://cwa3ajej23xoa" path="res://scripts/chica_ai.gd" id="64_2ptc8"]
+[ext_resource type="Texture2D" uid="uid://b8fmyhgqkp0b6" path="res://imag/Office_R.png" id="65_0dnky"]
 [ext_resource type="Texture2D" uid="uid://26xc1mbtc4vp" path="res://imag/JS/bonnie/1.png" id="66_e7grk"]
 [ext_resource type="AudioStream" uid="uid://bypd2usv3v5n4" path="res://sfx/In The Depths [v3SsbvA3-sY].mp3" id="66_guep4"]
 [ext_resource type="Texture2D" uid="uid://b731k044xk08u" path="res://imag/JS/bonnie/2.png" id="67_28rbq"]
@@ -457,20 +460,11 @@ texture = ExtResource("35_q415a")
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sdhfp"]
 size = Vector2(500, 82)
 
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_5ueuv"]
-load_path = "res://.godot/imported/Office.png-533f084b69bb504e8b25e6dbaf1c7bb1.ctex"
-
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_kit7o"]
-load_path = "res://.godot/imported/Office_L.png-f6474150d49c5c8d5142aa3d59e1ac42.ctex"
-
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_twv1a"]
-load_path = "res://.godot/imported/Office_R.png-88bf477f5eb91ced33b53492c896b1cd.ctex"
-
 [sub_resource type="SpriteFrames" id="SpriteFrames_ql73s"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("CompressedTexture2D_5ueuv")
+"texture": ExtResource("62_nnt2r")
 }],
 "loop": 1,
 "name": &"default",
@@ -478,7 +472,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("CompressedTexture2D_kit7o")
+"texture": ExtResource("63_xhvdv")
 }],
 "loop": 1,
 "name": &"lightL",
@@ -494,7 +488,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("CompressedTexture2D_twv1a")
+"texture": ExtResource("65_0dnky")
 }],
 "loop": 1,
 "name": &"lightR",
@@ -817,6 +811,7 @@ metadata/_edit_lock_ = true
 [node name="office" type="AnimatedSprite2D" parent="." unique_id=1590365155]
 position = Vector2(1200, 540)
 sprite_frames = SubResource("SpriteFrames_ql73s")
+animation = &"lightRB"
 metadata/_edit_lock_ = true
 
 [node name="SdoorL" type="Sprite2D" parent="." unique_id=333016890]
