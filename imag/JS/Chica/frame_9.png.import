@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://olqivseee2mh"
-path="res://.godot/imported/kitchen.png-b06a9f03ff2a75d94dbcaa05558b8770.ctex"
+uid="uid://iy3qhwuxrwe6"
+path="res://.godot/imported/frame_9.png-b8b22262a887d424c27f71ec1febe1fc.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://imag/cam_room/kitchen.png"
-dest_files=["res://.godot/imported/kitchen.png-b06a9f03ff2a75d94dbcaa05558b8770.ctex"]
+source_file="res://imag/JS/Chica/frame_9.png"
+dest_files=["res://.godot/imported/frame_9.png-b8b22262a887d424c27f71ec1febe1fc.ctex"]
 
 [params]
 

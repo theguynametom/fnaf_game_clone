@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://fns0o373qyvt"]
 
 [ext_resource type="Script" uid="uid://2pis063e2iuc" path="res://scripts/night_start.gd" id="1_8nbpb"]
+[ext_resource type="FontFile" uid="uid://boerdykfdcsux" path="res://folder/Retro Gaming.ttf" id="2_hvkkx"]
 
 [node name="night_start" type="Node2D" unique_id=2120763053]
 script = ExtResource("1_8nbpb")
@@ -13,10 +14,18 @@ offset_bottom = 1080.0
 color = Color(0, 0, 0, 1)
 
 [node name="Label" type="Label" parent="UI" unique_id=1388124425]
-offset_left = 551.0
-offset_top = 261.0
-offset_right = 1351.0
-offset_bottom = 816.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -468.0
+offset_top = -277.5
+offset_right = 468.0
+offset_bottom = 277.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_hvkkx")
 theme_override_font_sizes/font_size = 202
 text = "NIGHT 1
   12:00"

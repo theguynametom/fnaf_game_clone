@@ -2,6 +2,9 @@ extends Node2D
 
 @onready var timer: Timer = $Timer
 @onready var global_ai: Node = $"../global_ai"
+@onready var maingame: Node2D = $"../.."
+@onready var jumpscared: AnimatedSprite2D = $"../../jumpscared"
+@onready var js_sound: AudioStreamPlayer = $"../../sfx/JS_sound"
 
 func _ready() -> void:
 	$Timer.timeout.connect(chicaChange)
@@ -20,5 +23,14 @@ func chicaMove()->void:
 		"kitchen":
 			global_ai.chica_pos=["kitchen", "left_room", "main_hall"].pick_random()
 		"left_room":
-			global_ai.chica_pos=["office", "left_room"].pick_random()
+			global_ai.chica_pos=["attack", "left_room"].pick_random()
+		"attack":
+			var next_step=["jumpScared","attack"].pick_random()
+			if next_step =="jumpScared":
+				if maingame.doorL==true:
+					global_ai.chica_pos="main_hall"
+				else:
+					timer.stop()
+					js_sound.play()
+					global_ai.jumpscared.emit("chica jumpScared")
 	print("chica: ",global_ai.chica_pos)

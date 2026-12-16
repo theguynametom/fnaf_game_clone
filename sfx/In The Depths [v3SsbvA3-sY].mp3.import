@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bypd2usv3v5n4"
+path="res://.godot/imported/In The Depths [v3SsbvA3-sY].mp3-f897252a5877bab90e6c6be23df9b579.mp3str"
+
+[deps]
+
+source_file="res://sfx/In The Depths [v3SsbvA3-sY].mp3"
+dest_files=["res://.godot/imported/In The Depths [v3SsbvA3-sY].mp3-f897252a5877bab90e6c6be23df9b579.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

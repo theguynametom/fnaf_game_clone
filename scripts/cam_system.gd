@@ -10,6 +10,7 @@ extends Node
 @onready var open_monitor: AudioStreamPlayer = $"../sfx/FlashCameraForHooddtrap"
 @onready var bonnie_ai: Node2D = $"../animatronic/bonnie_ai"
 @onready var global_ai: Node = $"../animatronic/global_ai"
+@onready var jumpscared: AnimatedSprite2D = $"../jumpscared"
 
 
 var on_cam:bool
@@ -23,7 +24,7 @@ func _ready() -> void:
 	camera_hover.mouse_entered.connect(toggle_monitor)
 	camera_hover.mouse_exited.connect(exit_cam)
 func _process(delta: float) -> void:
-	update_bonnie()
+	update_camera()
 
 func toggle_monitor()->void:
 	if busy:
@@ -63,18 +64,46 @@ func exit_cam()->void:
 	cam_bar.show()
 
 #animatronic move
-#bonnie
-func update_bonnie()->void:
-	room.get_node("stage").play("stage_noB")
+func update_camera() -> void:
+	var bonnie: String = global_ai.bonnie_pos
+	var chica: String = global_ai.chica_pos
+	
+	room.get_node("stage").play("stage_noBC")
 	room.get_node("main_hall").play("default")
 	room.get_node("right_hall").play("default")
 	room.get_node("right_room").play("default")
-	match global_ai.bonnie_pos:
+	room.get_node("kitchen_hall").play("default")
+	room.get_node("left_room").play("default")
+	#bonnie
+	match bonnie:
 		"stage":
-			room.get_node("stage").play("full")
+			if chica == "stage":
+				room.get_node("stage").play("full")
+			else:
+				room.get_node("stage").play("stage_noC")
 		"main_hall":
-			room.get_node("main_hall").play("bonnie")
+			if chica == "main_hall":
+				room.get_node("main_hall").play("BC")
+			else:
+				room.get_node("main_hall").play("bonnie")
 		"janitor_room":
 			room.get_node("right_hall").play("bonnie")
 		"right_room":
 			room.get_node("right_room").play("bonnie")
+
+	#chica
+	match chica:
+		"stage":
+			if bonnie == "stage":
+				room.get_node("stage").play("full")
+			else:
+				room.get_node("stage").play("stage_noB")
+		"main_hall":
+			if bonnie == "main_hall":
+				room.get_node("main_hall").play("BC")
+			else:
+				room.get_node("main_hall").play("chica")
+		"kitchen":
+			room.get_node("kitchen_hall").play("kitchen_C")
+		"left_room":
+			room.get_node("left_room").play("left_roomC")

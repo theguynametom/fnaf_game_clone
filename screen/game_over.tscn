@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://b55x82de3fc1v"]
 
 [ext_resource type="Script" uid="uid://b0a6vwx55grcv" path="res://scripts/game_over.gd" id="1_d4uye"]
+[ext_resource type="FontFile" uid="uid://boerdykfdcsux" path="res://folder/Retro Gaming.ttf" id="2_25xnf"]
 
 [node name="game_over" type="Node2D" unique_id=640597411]
 script = ExtResource("1_d4uye")
@@ -18,26 +19,28 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -438.5
+offset_left = -539.0
 offset_top = -114.0
-offset_right = 438.5
+offset_right = 539.0
 offset_bottom = 114.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_25xnf")
 theme_override_font_sizes/font_size = 167
 text = "Game over"
 
-[node name="QUIT" type="Button" parent="UI" unique_id=2072858999]
+[node name="retry" type="Button" parent="UI" unique_id=2072858999]
 anchors_preset = -1
-anchor_left = 0.42200002
-anchor_top = 0.71300006
-anchor_right = 0.578
-anchor_bottom = 0.874
-offset_left = 0.75994873
-offset_top = -0.040039063
-offset_right = -0.76000977
-offset_bottom = 0.079956055
+anchor_left = 0.36200002
+anchor_top = 0.69600004
+anchor_right = 0.65400004
+anchor_bottom = 0.81000006
+offset_left = 0.95996094
+offset_top = 0.3199463
+offset_right = 6.3199463
+offset_bottom = 0.19995117
 grow_horizontal = 2
-grow_vertical = 2
-theme_override_font_sizes/font_size = 121
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("2_25xnf")
+theme_override_font_sizes/font_size = 90
 text = "AGAIN?"

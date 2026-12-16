@@ -13,6 +13,11 @@ extends Node2D
 @onready var doorsound: AudioStreamPlayer = $sfx/doorsound
 @onready var light: AudioStreamPlayer = $sfx/Light
 @onready var cam_system: Node = $cam_system
+@onready var global_ai: Node = $animatronic/global_ai
+@onready var animatronic_door: AudioStreamPlayer = $sfx/AnimatronicInDoor
+@onready var ambient_music: AudioStreamPlayer = $sfx/InTheDepths
+@onready var jumpscared: AnimatedSprite2D = $jumpscared
+@onready var ui: CanvasLayer = $UI
 
 
 var Scroll_direction: int
@@ -25,8 +30,10 @@ var doorL: bool
 var Rhover_door_button: bool
 var Lhover_door_button: bool
 var office_state: String = ""
+var is_jumpScared: bool=false
 
 func _ready() -> void:
+	ambient_music.play()
 	right_mouse.mouse_entered.connect(go_right)
 	left_mouse.mouse_entered.connect(go_left)
 	button_r.mouse_entered.connect(hover_light)
@@ -40,7 +47,8 @@ func _ready() -> void:
 	button_l.mouse_exited.connect(exit_LBhover)
 	door_button_l.mouse_exited.connect(exit_LDhover)
 	door_button_r.mouse_exited.connect(exit_RDhover)
-	
+	jumpscared.hide()
+	global_ai.jumpscared.connect(on_jumpScared)
 #xac nhan nut
 func _input(event: InputEvent) -> void:
 	if cam_no_button():
@@ -53,6 +61,9 @@ func _input(event: InputEvent) -> void:
 
 
 func _process(delta:float) -> void:
+	if is_jumpScared:
+		camera_2d.offset = Vector2(randf_range(-20.0, 20.0), randf_range(-20.0, 20.0))
+		return
 #camera2D
 	if cam_no_button():
 		return
@@ -72,9 +83,15 @@ func _process(delta:float) -> void:
 	door_r.visible=doorR
 	if pressed and hover_Lbutton:
 		office_state = "lightR"
+		if global_ai.bonnie_pos=="attack":
+			animatronic_door.play()
+			office_state= "lightRB"
 		light.play()
 	elif pressed and hover_Rbutton:
 		office_state = "lightL"
+		if global_ai.chica_pos=="attack":
+			animatronic_door.play()
+			office_state="lightLC"
 		light.play()
 	else:
 		office_state = "default"
@@ -121,3 +138,14 @@ func toggle_doorL() -> void:
 #ngan viet bat cam dung cua
 func cam_no_button()->bool:
 	return cam_system.on_cam or cam_system.busy
+
+func on_jumpScared(character:String)->void:
+	is_jumpScared=true
+	ui.hide()
+	office.play("default")
+	light.stop()
+	jumpscared.show()
+	jumpscared.play()
+	await jumpscared.animation_finished
+	var a: PackedScene = load("res://screen/game_over.tscn")
+	get_tree().change_scene_to_packed(a)

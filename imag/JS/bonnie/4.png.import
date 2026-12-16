@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://vcyrcawrke2u"
-path="res://.godot/imported/left_door.png-28f07ba8eb870fdb220a29c816b9e78c.ctex"
+uid="uid://dkknkkdpuhslw"
+path="res://.godot/imported/4.png-de72353bc70a96d8a76868a3902d9baf.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://imag/cam_room/left_door.png"
-dest_files=["res://.godot/imported/left_door.png-28f07ba8eb870fdb220a29c816b9e78c.ctex"]
+source_file="res://imag/JS/bonnie/4.png"
+dest_files=["res://.godot/imported/4.png-de72353bc70a96d8a76868a3902d9baf.ctex"]
 
 [params]
 
