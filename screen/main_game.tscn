@@ -579,6 +579,19 @@ animations = [{
 "speed": 12.0
 }]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sdhfp"]
+bg_color = Color(0.14044744, 0.14044747, 0.14044738, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ycj30"]
+bg_color = Color(4.3317675e-07, 0.81603867, 0.17247665, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_bottom = 5
+
 [node name="maingame" type="Node2D" unique_id=910732474]
 script = ExtResource("1_d4u2a")
 
@@ -806,7 +819,6 @@ metadata/_edit_lock_ = true
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1407730221]
 position = Vector2(960, 540)
-metadata/_edit_lock_ = true
 
 [node name="office" type="AnimatedSprite2D" parent="." unique_id=1590365155]
 position = Vector2(1200, 540)
@@ -863,11 +875,23 @@ visible = false
 position = Vector2(2.999999, 4.000001)
 scale = Vector2(2.396, 1.4386666)
 sprite_frames = SubResource("SpriteFrames_4jyoo")
-animation = &"bonnie jumpScared"
-frame = 7
-frame_progress = 1.0
+animation = &"chica jumpScared"
 speed_scale = 1.5
 centered = false
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=213733140]
+offset_left = 79.0
+offset_top = 969.0
+offset_right = 484.0
+offset_bottom = 1025.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.17337328, 0.7764168, 7.70092e-07, 1)
+theme_override_constants/outline_size = 105
+theme_override_fonts/font = ExtResource("34_3lxgh")
+theme_override_styles/background = SubResource("StyleBoxFlat_sdhfp")
+theme_override_styles/fill = SubResource("StyleBoxFlat_ycj30")
+value = 50.0
+show_percentage = false
 
 [node name="sfx" type="AudioStreamPlayer" parent="." unique_id=1270736309]
 
@@ -916,7 +940,16 @@ offset_right = 1262.0
 offset_bottom = 327.0
 theme_override_colors/font_color = Color(1, 0, 0, 1)
 theme_override_fonts/font = ExtResource("34_3lxgh")
-theme_override_font_sizes/font_size = 30
+theme_override_font_sizes/font_size = 29
 text = "12:00AM"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Label" type="Label" parent="." unique_id=2067011633]
+offset_left = 78.0
+offset_top = 913.0
+offset_right = 275.0
+offset_bottom = 972.0
+theme_override_fonts/font = ExtResource("34_3lxgh")
+theme_override_font_sizes/font_size = 46
+text = "POWER:"

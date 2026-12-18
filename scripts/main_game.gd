@@ -63,7 +63,14 @@ func _input(event: InputEvent) -> void:
 			toggle_doorL()
 
 
-func _process(delta:float) -> void:
+func _process(delta:float) -> void:	
+	#time
+	if gameTime<30.0:
+		gameTime+=delta
+	else:
+		change_time()
+		gameTime=0
+
 	if is_jumpScared:
 		camera_2d.offset = Vector2(randf_range(-20.0, 20.0), randf_range(-20.0, 20.0))
 		return
@@ -100,13 +107,8 @@ func _process(delta:float) -> void:
 		office_state = "default"
 		light.stop()
 	office.play(office_state)
-	
-	#time
-	if gameTime<5.0:
-		gameTime+=delta
-	else:
-		change_time()
-		gameTime=0
+
+
 
 #camera2D
 func go_right()->void:

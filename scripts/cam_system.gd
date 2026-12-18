@@ -11,11 +11,14 @@ extends Node
 @onready var bonnie_ai: Node2D = $"../animatronic/bonnie_ai"
 @onready var global_ai: Node = $"../animatronic/global_ai"
 @onready var jumpscared: AnimatedSprite2D = $"../jumpscared"
+@onready var time: Label = $"../time"
+@onready var maingame: Node2D = $".."
 
 
 var on_cam:bool
 var busy: bool=false
-
+var gameTime: float
+var hour: int
 func _ready() -> void:
 	camera_ui.hide()
 	room.hide()
