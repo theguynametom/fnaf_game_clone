@@ -29,6 +29,7 @@ func bonnieMove()->void:
 			if next_step =="jumpScared":
 				if maingame.doorR==true:
 					global_ai.bonnie_pos="main_hall"
+					global_ai.knock.play()
 				else:
 					timer.stop()
 					js_sound.play()

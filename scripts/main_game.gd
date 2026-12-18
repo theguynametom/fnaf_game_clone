@@ -63,7 +63,8 @@ func _input(event: InputEvent) -> void:
 			toggle_doorL()
 
 
-func _process(delta:float) -> void:	
+func _process(delta:float) -> void:
+	global_ai.update_stop_door(delta)
 	#time
 	if gameTime<30.0:
 		gameTime+=delta
@@ -152,7 +153,7 @@ func change_time()->void:
 	if hour==6:
 		var a: PackedScene = load("res://screen/win.tscn")
 		get_tree().change_scene_to_packed(a)
-#ngan viet bat cam dung cua
+#ngan viec bat cam dung cua
 func cam_no_button()->bool:
 	return cam_system.on_cam or cam_system.busy
 

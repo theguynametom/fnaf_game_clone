@@ -96,6 +96,7 @@
 [ext_resource type="Texture2D" uid="uid://dw3cangv00km0" path="res://imag/JS/Chica/frame_11.png" id="76_7sav6"]
 [ext_resource type="Texture2D" uid="uid://dtcynmo3ho5wr" path="res://imag/JS/Chica/frame_12.png" id="77_nnt2r"]
 [ext_resource type="AudioStream" uid="uid://0cuevi7a14bb" path="res://sfx/rush-jumpscare-from-roblox-doors.mp3" id="77_qv0m1"]
+[ext_resource type="AudioStream" uid="uid://cu5wbifxpgms3" path="res://sfx/door-knocking_xzdHF4S.mp3" id="88_xhvdv"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ql73s"]
 size = Vector2(724, 1081)
@@ -875,7 +876,7 @@ visible = false
 position = Vector2(2.999999, 4.000001)
 scale = Vector2(2.396, 1.4386666)
 sprite_frames = SubResource("SpriteFrames_4jyoo")
-animation = &"chica jumpScared"
+animation = &"bonnie jumpScared"
 speed_scale = 1.5
 centered = false
 
@@ -894,6 +895,9 @@ value = 50.0
 show_percentage = false
 
 [node name="sfx" type="AudioStreamPlayer" parent="." unique_id=1270736309]
+
+[node name="DoorKnockingXzdHf4s" type="AudioStreamPlayer" parent="sfx" unique_id=990391063]
+stream = ExtResource("88_xhvdv")
 
 [node name="JS_sound" type="AudioStreamPlayer" parent="sfx" unique_id=1928474269]
 stream = ExtResource("77_qv0m1")

@@ -28,6 +28,7 @@ func chicaMove()->void:
 			var next_step=["jumpScared","attack"].pick_random()
 			if next_step =="jumpScared":
 				if maingame.doorL==true:
+					global_ai.knock.play()
 					global_ai.chica_pos="main_hall"
 				else:
 					timer.stop()
