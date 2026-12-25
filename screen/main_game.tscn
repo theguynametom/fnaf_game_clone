@@ -78,6 +78,7 @@
 [ext_resource type="Texture2D" uid="uid://26xc1mbtc4vp" path="res://imag/JS/bonnie/1.png" id="66_e7grk"]
 [ext_resource type="AudioStream" uid="uid://bypd2usv3v5n4" path="res://sfx/In The Depths [v3SsbvA3-sY].mp3" id="66_guep4"]
 [ext_resource type="Texture2D" uid="uid://b731k044xk08u" path="res://imag/JS/bonnie/2.png" id="67_28rbq"]
+[ext_resource type="Texture2D" uid="uid://yckj886481p2" path="res://imag/powerOut.png" id="67_l74ow"]
 [ext_resource type="Texture2D" uid="uid://dywu6aovn6wsh" path="res://imag/JS/Chica/frame_2.png" id="67_x66hf"]
 [ext_resource type="Texture2D" uid="uid://jpnom5o4asxs" path="res://imag/JS/bonnie/3.png" id="68_7sav6"]
 [ext_resource type="Texture2D" uid="uid://cxexgfsq5n677" path="res://imag/JS/Chica/frame_3.png" id="68_jybau"]
@@ -96,6 +97,7 @@
 [ext_resource type="Texture2D" uid="uid://dw3cangv00km0" path="res://imag/JS/Chica/frame_11.png" id="76_7sav6"]
 [ext_resource type="Texture2D" uid="uid://dtcynmo3ho5wr" path="res://imag/JS/Chica/frame_12.png" id="77_nnt2r"]
 [ext_resource type="AudioStream" uid="uid://0cuevi7a14bb" path="res://sfx/rush-jumpscare-from-roblox-doors.mp3" id="77_qv0m1"]
+[ext_resource type="AudioStream" uid="uid://cvr0fvsn6svyn" path="res://sfx/power-outage-sound-effect.mp3" id="88_0dnky"]
 [ext_resource type="AudioStream" uid="uid://cu5wbifxpgms3" path="res://sfx/door-knocking_xzdHF4S.mp3" id="88_xhvdv"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ql73s"]
@@ -461,6 +463,19 @@ texture = ExtResource("35_q415a")
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sdhfp"]
 size = Vector2(500, 82)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sdhfp"]
+bg_color = Color(0.14044744, 0.14044747, 0.14044738, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ycj30"]
+bg_color = Color(4.3317675e-07, 0.81603867, 0.17247665, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_bottom = 5
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_ql73s"]
 animations = [{
 "frames": [{
@@ -501,6 +516,14 @@ animations = [{
 }],
 "loop": 1,
 "name": &"lightRB",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("67_l74ow")
+}],
+"loop": 1,
+"name": &"powerOut",
 "speed": 5.0
 }]
 
@@ -579,19 +602,6 @@ animations = [{
 "name": &"chica jumpScared",
 "speed": 12.0
 }]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sdhfp"]
-bg_color = Color(0.14044744, 0.14044747, 0.14044738, 1)
-border_width_left = 5
-border_width_top = 5
-border_width_right = 5
-border_width_bottom = 5
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ycj30"]
-bg_color = Color(4.3317675e-07, 0.81603867, 0.17247665, 1)
-border_width_left = 5
-border_width_top = 5
-border_width_bottom = 5
 
 [node name="maingame" type="Node2D" unique_id=910732474]
 script = ExtResource("1_d4u2a")
@@ -818,13 +828,35 @@ shape = SubResource("RectangleShape2D_sdhfp")
 debug_color = Color(0.77060443, 0.38726822, 1.732707e-06, 0.41960785)
 metadata/_edit_lock_ = true
 
+[node name="power" type="Label" parent="UI" unique_id=2067011633]
+offset_left = 78.0
+offset_top = 913.0
+offset_right = 275.0
+offset_bottom = 972.0
+theme_override_fonts/font = ExtResource("34_3lxgh")
+theme_override_font_sizes/font_size = 46
+text = "POWER:"
+
+[node name="ProgressBar" type="ProgressBar" parent="UI" unique_id=213733140]
+offset_left = 79.0
+offset_top = 969.0
+offset_right = 484.0
+offset_bottom = 1025.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.17337328, 0.7764168, 7.70092e-07, 1)
+theme_override_constants/outline_size = 105
+theme_override_fonts/font = ExtResource("34_3lxgh")
+theme_override_styles/background = SubResource("StyleBoxFlat_sdhfp")
+theme_override_styles/fill = SubResource("StyleBoxFlat_ycj30")
+value = 20.0
+show_percentage = false
+
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1407730221]
 position = Vector2(960, 540)
 
 [node name="office" type="AnimatedSprite2D" parent="." unique_id=1590365155]
 position = Vector2(1200, 540)
 sprite_frames = SubResource("SpriteFrames_ql73s")
-animation = &"lightRB"
 metadata/_edit_lock_ = true
 
 [node name="SdoorL" type="Sprite2D" parent="." unique_id=333016890]
@@ -876,25 +908,14 @@ visible = false
 position = Vector2(2.999999, 4.000001)
 scale = Vector2(2.396, 1.4386666)
 sprite_frames = SubResource("SpriteFrames_4jyoo")
-animation = &"bonnie jumpScared"
+animation = &"chica jumpScared"
 speed_scale = 1.5
 centered = false
 
-[node name="ProgressBar" type="ProgressBar" parent="." unique_id=213733140]
-offset_left = 79.0
-offset_top = 969.0
-offset_right = 484.0
-offset_bottom = 1025.0
-mouse_filter = 2
-theme_override_colors/font_color = Color(0.17337328, 0.7764168, 7.70092e-07, 1)
-theme_override_constants/outline_size = 105
-theme_override_fonts/font = ExtResource("34_3lxgh")
-theme_override_styles/background = SubResource("StyleBoxFlat_sdhfp")
-theme_override_styles/fill = SubResource("StyleBoxFlat_ycj30")
-value = 50.0
-show_percentage = false
-
 [node name="sfx" type="AudioStreamPlayer" parent="." unique_id=1270736309]
+
+[node name="powerOut" type="AudioStreamPlayer" parent="sfx" unique_id=972007699]
+stream = ExtResource("88_0dnky")
 
 [node name="DoorKnockingXzdHf4s" type="AudioStreamPlayer" parent="sfx" unique_id=990391063]
 stream = ExtResource("88_xhvdv")
@@ -948,12 +969,3 @@ theme_override_font_sizes/font_size = 29
 text = "12:00AM"
 horizontal_alignment = 1
 vertical_alignment = 1
-
-[node name="Label" type="Label" parent="." unique_id=2067011633]
-offset_left = 78.0
-offset_top = 913.0
-offset_right = 275.0
-offset_bottom = 972.0
-theme_override_fonts/font = ExtResource("34_3lxgh")
-theme_override_font_sizes/font_size = 46
-text = "POWER:"

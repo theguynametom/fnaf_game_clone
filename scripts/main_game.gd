@@ -19,6 +19,9 @@ extends Node2D
 @onready var jumpscared: AnimatedSprite2D = $jumpscared
 @onready var ui: CanvasLayer = $UI
 @onready var time: Label = $time
+@onready var progress_bar: ProgressBar = $UI/ProgressBar
+@onready var power_out: AudioStreamPlayer = $sfx/powerOut
+
 
 
 var Scroll_direction: int
@@ -34,6 +37,8 @@ var office_state: String = ""
 var is_jumpScared: bool=false
 var gameTime: float
 var hour: int
+var power_drain:float=1
+var power_out_trigger: bool =true
 
 func _ready() -> void:
 	ambient_music.play()
@@ -57,13 +62,14 @@ func _input(event: InputEvent) -> void:
 	if cam_no_button():
 		return
 	if event is InputEventMouseButton and event.pressed and event.button_index==MOUSE_BUTTON_LEFT:
-		if Rhover_door_button==true:
+		if Rhover_door_button==true and progress_bar.value >0:
 			toggle_doorR()
-		if Lhover_door_button==true:
+		if Lhover_door_button==true and progress_bar.value >0:
 			toggle_doorL()
 
 
 func _process(delta:float) -> void:
+	energy(delta)
 	global_ai.update_stop_door(delta)
 	#time
 	if gameTime<30.0:
@@ -92,13 +98,13 @@ func _process(delta:float) -> void:
 	var pressed := Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)
 	door_l.visible=doorL
 	door_r.visible=doorR
-	if pressed and hover_Lbutton:
+	if pressed and hover_Lbutton and progress_bar.value>0:
 		office_state = "lightR"
 		if global_ai.bonnie_pos=="attack":
 			animatronic_door.play()
 			office_state= "lightRB"
 		light.play()
-	elif pressed and hover_Rbutton:
+	elif pressed and hover_Rbutton and progress_bar.value>0:
 		office_state = "lightL"
 		if global_ai.chica_pos=="attack":
 			animatronic_door.play()
@@ -108,7 +114,8 @@ func _process(delta:float) -> void:
 		office_state = "default"
 		light.stop()
 	office.play(office_state)
-
+	if not power_out_trigger:
+		office.play(office_state)
 
 
 #camera2D
@@ -167,3 +174,34 @@ func on_jumpScared(character:String)->void:
 	await jumpscared.animation_finished
 	var a: PackedScene = load("res://screen/game_over.tscn")
 	get_tree().change_scene_to_packed(a)
+#energy(aka pin)
+func energy(delta:float)->void:
+	#power out
+	if progress_bar.value<=0:
+		power_out_trigger= false
+		power_out.play()
+		doorL=false
+		doorR=false
+		office.play("powerOut")
+		light.stop()
+		ui.get_node("camera_UI").hide()
+		ui.get_node("cameraHover").hide()
+		return
+	if not power_out_trigger:
+		power_out_trigger = true
+		office_state = "powerOut"
+		office.play("powerOut")
+		if ambient_music.playing:
+			ambient_music.stop()
+		if not power_out.playing:
+			power_out.play()
+	#tinh toan pin
+	var drain: float =power_drain*delta
+	if doorL:
+		progress_bar.value=max(progress_bar.value-drain, 0.0)
+	if doorR:
+		progress_bar.value=max(progress_bar.value-drain, 0.0)
+	if office_state !="default":
+		progress_bar.value=max(progress_bar.value-drain, 0.0)
+	if cam_system.on_cam:
+		progress_bar.value=max(progress_bar.value-drain, 0.0)
