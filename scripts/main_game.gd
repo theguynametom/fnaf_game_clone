@@ -21,6 +21,8 @@ extends Node2D
 @onready var time: Label = $time
 @onready var progress_bar: ProgressBar = $UI/ProgressBar
 @onready var power_out: AudioStreamPlayer = $sfx/powerOut
+@onready var sdoor_l: Sprite2D = $SdoorL
+@onready var sdoor_r: Sprite2D = $SdoorR
 
 
 
@@ -38,7 +40,7 @@ var is_jumpScared: bool=false
 var gameTime: float
 var hour: int
 var power_drain:float=1
-var power_out_trigger: bool =true
+var power_out_trigger: bool =false
 
 func _ready() -> void:
 	ambient_music.play()
@@ -71,6 +73,7 @@ func _input(event: InputEvent) -> void:
 func _process(delta:float) -> void:
 	energy(delta)
 	global_ai.update_stop_door(delta)
+
 	#time
 	if gameTime<30.0:
 		gameTime+=delta
@@ -95,6 +98,8 @@ func _process(delta:float) -> void:
 		else:
 			camera_2d.position.x=960
 #door va light
+	if power_out_trigger:
+		return
 	var pressed := Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)
 	door_l.visible=doorL
 	door_r.visible=doorR
@@ -114,9 +119,6 @@ func _process(delta:float) -> void:
 		office_state = "default"
 		light.stop()
 	office.play(office_state)
-	if not power_out_trigger:
-		office.play(office_state)
-
 
 #camera2D
 func go_right()->void:
@@ -178,23 +180,20 @@ func on_jumpScared(character:String)->void:
 func energy(delta:float)->void:
 	#power out
 	if progress_bar.value<=0:
-		power_out_trigger= false
-		power_out.play()
 		doorL=false
 		doorR=false
-		office.play("powerOut")
 		light.stop()
 		ui.get_node("camera_UI").hide()
 		ui.get_node("cameraHover").hide()
-		return
-	if not power_out_trigger:
-		power_out_trigger = true
-		office_state = "powerOut"
-		office.play("powerOut")
-		if ambient_music.playing:
+		sdoor_l.hide()
+		sdoor_r.hide()
+		if not power_out_trigger:
+			power_out_trigger = true
+			office.play("powerOut")
+			office_state="powerOut"
 			ambient_music.stop()
-		if not power_out.playing:
 			power_out.play()
+		return
 	#tinh toan pin
 	var drain: float =power_drain*delta
 	if doorL:

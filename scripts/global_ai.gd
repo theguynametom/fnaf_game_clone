@@ -32,9 +32,9 @@ func update_stop_door(delta: float)->void:
 		
 
 #bonnie
-var bonnie_difficulty: int=0
+var bonnie_difficulty: int=5
 var bonnie_pos: String="stage"
 
 #chica
-var chica_difficulty: int=0
+var chica_difficulty: int=5
 var chica_pos: String="stage"

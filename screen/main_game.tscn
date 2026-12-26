@@ -848,7 +848,7 @@ theme_override_constants/outline_size = 105
 theme_override_fonts/font = ExtResource("34_3lxgh")
 theme_override_styles/background = SubResource("StyleBoxFlat_sdhfp")
 theme_override_styles/fill = SubResource("StyleBoxFlat_ycj30")
-value = 20.0
+value = 100.0
 show_percentage = false
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1407730221]
